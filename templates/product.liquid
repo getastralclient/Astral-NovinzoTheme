@@ -1,0 +1,169 @@
+{% layout 'default' %}
+
+<div class="wrap py-10 lg:py-14 flex flex-col gap-10 lg:gap-14">
+  <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-t-muted" data-dsr>
+    <a href="/" class="hover:text-t-primary transition-colors">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/#products" class="hover:text-t-primary transition-colors">Products</a>
+    <span aria-hidden="true">/</span>
+    <span class="text-t-primary font-medium truncate">{{ product.name }}</span>
+  </nav>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+    <div data-dsr>
+      {% if product.images.size > 0 %}
+        {% assign first_image = product.images.first %}
+        {% assign first_image_alt = first_image.altText | default: product.name %}
+        <nz-image-carousel images="{{ product.images | json }}" fallback-alt="{{ product.name }}">
+          <div class="relative p-3 rounded-card border border-theme bg-surface card-p">
+            <div class="flex snap-x snap-mandatory overflow-x-auto rounded-input [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {{ first_image.url | image_tag: alt: first_image_alt, class: 'snap-center shrink-0 w-full aspect-[4/3] object-cover rounded-input', widths: '600, 900, 1200, 1800', sizes: '(min-width: 1024px) 50vw, 100vw', width: 1200, height: 900 }}
+            </div>
+          </div>
+        </nz-image-carousel>
+      {% else %}
+        <div class="rounded-card border border-theme bg-surface overflow-hidden aspect-[4/3]">
+          {% render 'product-placeholder' %}
+        </div>
+      {% endif %}
+
+      {% if product.description != blank %}
+        <div class="mt-8 hidden lg:block rounded-card border border-theme bg-surface card-p p-6">
+          <p class="rule-label mb-4">Description</p>
+          <div class="markdown-content text-sm text-t-muted leading-relaxed">{{ product.description | markdown }}</div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div
+      class="rounded-card border border-theme bg-surface card-p p-6 lg:p-8 flex flex-col gap-7 lg:sticky lg:top-24"
+      data-product-actions
+      data-product-id="{{ product.id }}"
+      data-product-name="{{ product.name }}"
+      data-currency="{{ store.currencyIsoCode }}"
+      data-image-url="{{ product.images.first.url }}"
+      data-dsr
+    >
+      <div class="pb-5 border-b border-theme">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span
+            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-badge text-[11px] font-semibold text-accent-text"
+            style="border: 1px solid rgba(var(--cl-accent), 0.25); background-color: rgba(var(--cl-accent), 0.1);"
+          >
+            Instant delivery
+          </span>
+        </div>
+        <h1 class="text-2xl lg:text-3xl font-semibold text-t-primary">{{ product.name }}</h1>
+        {% if product.lowestVariantPrice %}
+          <p class="text-xs lg:text-sm text-t-muted mt-1.5">
+            Starting from
+            <span class="text-price text-lg font-semibold font-mono">
+              {{- product.lowestVariantPrice | money -}}
+            </span>
+          </p>
+        {% endif %}
+      </div>
+
+      {% if product.options.size > 0 %}
+        {% assign first_variant = product.variants.first %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {% for option in product.options %}
+            {% assign option_index = forloop.index0 %}
+            <div class="flex flex-col gap-2">
+              <label for="option-{{ product.id }}-{{ option_index }}" class="text-sm font-medium text-t-primary">{{ option.name }}</label>
+              <div class="relative">
+                <select
+                  id="option-{{ product.id }}-{{ option_index }}"
+                  data-option-name="{{ option.name }}"
+                  class="w-full cursor-pointer appearance-none rounded-input border border-theme bg-tint-soft py-3 pl-4 pr-10 text-sm font-medium text-t-primary transition-colors hover:border-[rgba(var(--cl-accent),0.6)] focus:outline-none focus:border-[rgba(var(--cl-accent),0.8)]"
+                >
+                  {% for value in option.values %}
+                    <option
+                      value="{{ value }}"
+                      {% for chosen in first_variant.options %}{% if forloop.index0 == option_index and chosen.value == value %}selected{% endif %}{% endfor %}
+                    >{{ value }}</option>
+                  {% endfor %}
+                </select>
+                <svg class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-t-muted" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div data-chosen-variant aria-live="polite" class="-mt-3 text-sm">
+          <span data-chosen-variant-price class="text-price font-mono font-semibold">{{ first_variant.unitPrice | money }}</span>
+          {% render 'variant-availability' %}
+          <span data-chosen-variant-unmatched hidden class="text-xs text-error">Not available in this combination</span>
+        </div>
+      {% endif %}
+
+      {% if product.variants.size > 0 %}
+        <fieldset {% if product.options.size > 0 %}hidden{% endif %}>
+          <legend class="mb-3 text-sm font-medium text-t-primary">Select variant</legend>
+          <div class="flex flex-col gap-2.5">
+            {% for variant in product.variants %}
+              <label
+                class="flex items-center justify-between gap-4 cursor-pointer rounded-input border border-theme bg-tint-soft px-4 py-3 transition-all hover:border-[rgba(var(--cl-accent),0.55)] has-checked:border-[rgb(var(--cl-accent))] has-checked:bg-[rgba(var(--cl-accent),0.08)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[rgb(var(--cl-accent))]"
+                data-variant-id="{{ variant.id }}"
+                data-variant-name="{{ variant.name }}"
+                data-price-minor-units="{{ variant.unitPrice | money_minor_units }}"
+                data-variant-price="{{ variant.unitPrice | money }}"
+                data-variant-options-key="{{ variant.optionsKey }}"
+              >
+                <input type="radio" class="sr-only" name="variant-{{ product.id }}" value="{{ variant.id }}" {% if forloop.first %}checked{% endif %}>
+                <span class="min-w-0">
+                  <span class="block text-sm font-medium text-t-primary">{{ variant.name }}</span>
+                  {% render 'variant-availability' %}
+                </span>
+                <span class="shrink-0 text-sm text-price font-mono font-semibold">
+                  {{- variant.unitPrice | money -}}
+                  {%- if variant.recurrence %} <span class="font-sans text-xs text-t-muted font-normal">{{ variant.recurrence.priceSuffix }}</span>{% endif -%}
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endif %}
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <button
+          type="button"
+          data-buy-now
+          class="btn-primary flex items-center justify-center gap-2 rounded-btn text-sm py-3 px-5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <span>Buy Now</span>
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 17 5-5-5-5"/>
+            <path d="m13 17 5-5-5-5"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          data-add-to-cart
+          class="flex items-center justify-center gap-2 rounded-btn text-sm font-medium border border-theme bg-tint-soft text-t-primary py-3 px-5 transition-colors cursor-pointer enabled:hover:bg-tint-chip enabled:hover:border-[rgba(var(--cl-accent),0.55)] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <span>Add to Cart</span>
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/>
+            <circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+        </button>
+      </div>
+
+      {% if product.description != blank %}
+        <div class="lg:hidden pt-5 border-t border-theme flex flex-col gap-2">
+          <p class="rule-label mb-2">Description</p>
+          <div class="markdown-content text-sm text-t-muted leading-relaxed">{{ product.description | markdown }}</div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  
+  <section data-dsr>
+    {% plugin_block "reviews/product-reviews@1", product_id: product.id %}
+  </section>
+</div>

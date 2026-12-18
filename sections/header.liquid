@@ -1,0 +1,132 @@
+<header class="sticky top-0 z-20">
+  <nav id="navbar" class="relative px-4 pt-3">
+    <div class="mx-auto max-w-[1200px] rounded-full border border-theme bg-surface-80 backdrop-blur-md">
+      <div class="nav-shrink relative flex h-14 items-center justify-between gap-4 px-5">
+        <a href="/" class="flex items-center gap-2.5 min-w-0 shrink-0">
+          {% if settings.use_theme_logo %}
+            <img
+              src="{{ 'logo.png' | asset_url }}"
+              alt=""
+              width="32"
+              height="32"
+              class="block size-8 shrink-0 object-contain"
+            >
+          {% elsif store.logoImageUrl %}
+            <img
+              src="{{ store.logoImageUrl | image_url: width: 64 }}"
+              alt=""
+              width="28"
+              height="28"
+              class="block size-7 shrink-0 rounded-lg object-cover"
+            >
+          {% else %}
+            <img
+              src="{{ 'logo.png' | asset_url }}"
+              alt=""
+              width="32"
+              height="32"
+              class="block size-8 shrink-0 object-contain"
+            >
+          {% endif %}
+          <span class="font-semibold text-t-primary truncate">{{ store.name }}</span>
+        </a>
+
+        <div data-nav-pills class="hidden lg:flex items-center gap-0.5 absolute left-1/2 -translate-x-1/2">
+          <span aria-hidden="true" data-nav-pill-ind class="nav-pill-ind"></span>
+          <a href="/" class="relative z-[1] px-3.5 py-2 rounded-full text-sm font-medium transition-colors {% if template == 'index' %}nav-active text-t-primary{% else %}text-t-muted hover:text-t-primary{% endif %}">Home</a>
+          <a href="/#products" class="relative z-[1] px-3.5 py-2 rounded-full text-sm font-medium transition-colors {% if template == 'product' %}nav-active text-t-primary{% else %}text-t-muted hover:text-t-primary{% endif %}">Products</a>
+          {% if settings.show_bento %}
+            <a href="/#why-us" class="relative z-[1] px-3.5 py-2 rounded-full text-sm font-medium text-t-muted hover:text-t-primary transition-colors">Why Us</a>
+          {% endif %}
+          {% if settings.show_steps %}
+            <a href="/#how-it-works" class="relative z-[1] px-3.5 py-2 rounded-full text-sm font-medium text-t-muted hover:text-t-primary transition-colors">How It Works</a>
+          {% endif %}
+          {% if settings.show_faq %}
+            <a href="/#faq" class="relative z-[1] px-3.5 py-2 rounded-full text-sm font-medium text-t-muted hover:text-t-primary transition-colors">FAQ</a>
+          {% endif %}
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          {% if settings.show_scheme_toggle %}
+            <button
+              type="button"
+              data-scheme-toggle
+              aria-label="Toggle colour scheme"
+              class="flex items-center justify-center size-9 rounded-btn text-t-muted hover:text-t-primary hover:bg-tint-chip transition-colors cursor-pointer"
+            >
+              <svg class="st-sun size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+              <svg class="st-moon size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              </svg>
+            </button>
+          {% endif %}
+
+          <span aria-hidden="true" class="hidden sm:block w-px h-5 bg-[var(--cl-border)] mx-1"></span>
+
+          <a
+            href="/orders"
+            class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-btn text-sm font-medium border border-theme text-t-primary hover:bg-tint-chip transition-colors"
+          >
+            Orders
+          </a>
+
+          <button
+            type="button"
+            data-cart-open
+            aria-label="Cart"
+            class="relative flex items-center justify-center size-9 rounded-btn text-t-muted hover:text-t-primary hover:bg-tint-chip transition-colors cursor-pointer"
+          >
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="21" r="1"/>
+              <circle cx="19" cy="21" r="1"/>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+            </svg>
+            <nz-cart-counter hidden-when-empty class="absolute -top-1 -right-1"></nz-cart-counter>
+          </button>
+
+          <button
+            type="button"
+            data-mobile-menu-toggle
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+            class="lg:hidden flex items-center justify-center size-9 rounded-btn text-t-primary hover:bg-tint-chip transition-colors cursor-pointer"
+          >
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="mobile-menu"
+      hidden
+      class="absolute top-full left-4 right-4 z-30 mt-2 rounded-card border border-theme bg-surface-raised p-3 shadow-xl lg:hidden"
+    >
+      <div class="flex flex-col">
+        <a href="/" class="px-3 py-2 rounded-btn text-sm font-medium text-t-primary hover:bg-tint-chip transition-colors">Home</a>
+        <a href="/#products" class="px-3 py-2 rounded-btn text-sm font-medium text-t-muted hover:text-t-primary hover:bg-tint-chip transition-colors">Products</a>
+        {% if settings.show_bento %}
+          <a href="/#why-us" class="px-3 py-2 rounded-btn text-sm font-medium text-t-muted hover:text-t-primary hover:bg-tint-chip transition-colors">Why Us</a>
+        {% endif %}
+        {% if settings.show_steps %}
+          <a href="/#how-it-works" class="px-3 py-2 rounded-btn text-sm font-medium text-t-muted hover:text-t-primary hover:bg-tint-chip transition-colors">How It Works</a>
+        {% endif %}
+        {% if settings.show_faq %}
+          <a href="/#faq" class="px-3 py-2 rounded-btn text-sm font-medium text-t-muted hover:text-t-primary hover:bg-tint-chip transition-colors">FAQ</a>
+        {% endif %}
+      </div>
+      <div class="flex items-center justify-between gap-3 border-t border-theme mt-3 pt-3">
+        <a href="/orders" class="px-3 py-2 rounded-btn text-sm font-medium text-t-primary hover:bg-tint-chip transition-colors">Orders &amp; Account</a>
+        {% if settings.discord_url != blank %}
+          <a href="{{ settings.discord_url }}" target="_blank" rel="noopener" class="px-3 py-2 rounded-btn text-sm font-medium text-accent-text hover:bg-tint-chip transition-colors">Discord</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</header>

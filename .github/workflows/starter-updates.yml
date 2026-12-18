@@ -1,0 +1,14 @@
+name: Starter updates
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    uses: emergente-labs/novinzo-theme-deploy/.github/workflows/starter-updates.yml@v1

@@ -1,0 +1,60 @@
+<!doctype html>
+{%- assign scheme_default = settings.color_scheme | default: 'dark' -%}
+<html
+  lang="en"
+  data-scheme-default="{{ scheme_default }}"
+  data-scheme="{% if scheme_default == 'light' %}light{% else %}dark{% endif %}"
+  data-accent-color="{{ settings.accent_color }}"
+  style="--color-price: {{ settings.accent_color }}; --grad-accent-from: {{ settings.accent_gradient_from }}; --grad-accent-to: {{ settings.accent_gradient_to }};"
+>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% render 'seo-head' %}
+    <meta name="theme-color" content="{% if scheme_default == 'light' %}#FDF6F9{% else %}#050305{% endif %}">
+
+    {%- if settings.use_theme_logo %}
+      <link rel="icon" type="image/png" href="{{ 'logo.png' | asset_url }}">
+    {%- elsif store.logoImageUrl %}
+      <link rel="icon" href="{{ store.logoImageUrl | image_url: width: 64 }}">
+    {%- else %}
+      <link rel="icon" type="image/png" href="{{ 'logo.png' | asset_url }}">
+    {%- endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap">
+    <link rel="preload" href="{{ 'inter-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    {{ content_for_head }}
+  </head>
+  <body class="bg-background text-t-primary antialiased relative min-h-screen rv-fade-up sheen">
+    <div class="page-fx page-fx-scroll" aria-hidden="true">
+      <div class="pfx-glows"></div>
+      <div class="pfx-particles">
+        <span class="pfx-dot" style="--x: 11%; --y: 7%; --s: 3px; --d: 14s; --delay: -0s; --sway: -24px"></span>
+        <span class="pfx-dot" style="--x: 48%; --y: 35%; --s: 4px; --d: 21s; --delay: -1s; --sway: -1px"></span>
+        <span class="pfx-dot" style="--x: 85%; --y: 13%; --s: 5px; --d: 16s; --delay: -2s; --sway: 22px"></span>
+        <span class="pfx-dot" style="--x: 22%; --y: 52%; --s: 6px; --d: 23s; --delay: -3s; --sway: -3px"></span>
+        <span class="pfx-dot" style="--x: 59%; --y: 19%; --s: 7px; --d: 18s; --delay: -4s; --sway: 20px"></span>
+        <span class="pfx-dot pfx-orb" style="--x: 33%; --y: 25%; --s: 3px; --d: 20s; --delay: -6s; --sway: 18px"></span>
+        <span class="pfx-dot" style="--x: 70%; --y: 65%; --s: 4px; --d: 15s; --delay: -7s; --sway: -7px"></span>
+      </div>
+      <div class="pfx-noise"></div>
+    </div>
+
+    <div class="relative z-[1] flex min-h-screen flex-col justify-between">
+      <div>
+        {% section 'header' %}
+        <main id="main-content" role="main">
+          {{ content_for_layout }}
+        </main>
+      </div>
+      {% section 'footer' %}
+    </div>
+
+    <nz-cart-drawer store-id="{{ store.id }}"></nz-cart-drawer>
+    {{ content_for_scripts }}
+  </body>
+</html>

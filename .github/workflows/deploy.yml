@@ -1,0 +1,15 @@
+name: Deploy theme
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    uses: emergente-labs/novinzo-theme-deploy/.github/workflows/deploy.yml@v1
+    with:
+      store: ${{ vars.NOVINZO_STORE }}

@@ -1,0 +1,147 @@
+<footer class="relative mt-12">
+  <div aria-hidden="true" class="h-px bg-gradient-to-r from-transparent via-[var(--cl-border)] to-transparent"></div>
+
+  <div class="wrap py-12">
+    <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div class="flex flex-col gap-5">
+        <div>
+          <a href="/" class="inline-flex items-center gap-2.5">
+            {% if settings.use_theme_logo %}
+              <img
+                src="{{ 'logo.png' | asset_url }}"
+                alt=""
+                width="34"
+                height="34"
+                loading="lazy"
+                class="block size-8.5 shrink-0 object-contain"
+              >
+            {% elsif store.logoImageUrl %}
+              <img
+                src="{{ store.logoImageUrl | image_url: width: 64 }}"
+                alt=""
+                width="32"
+                height="32"
+                loading="lazy"
+                class="block size-8 shrink-0 rounded-lg object-cover"
+              >
+            {% else %}
+              <img
+                src="{{ 'logo.png' | asset_url }}"
+                alt=""
+                width="34"
+                height="34"
+                loading="lazy"
+                class="block size-8.5 shrink-0 object-contain"
+              >
+            {% endif %}
+            <span class="font-semibold text-t-primary">{{ store.name }}</span>
+          </a>
+          <p class="mt-3 text-sm text-t-muted max-w-xs">
+            {{ store.name }} — instant license key delivery and active client support.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          {% if settings.discord_url != blank %}
+            <a
+              href="{{ settings.discord_url }}"
+              target="_blank"
+              rel="noopener"
+              aria-label="Discord"
+              class="flex size-9 items-center justify-center rounded-btn border border-theme text-t-muted hover:text-t-primary hover:border-[rgba(var(--cl-t-primary),0.25)] hover:-translate-y-0.5 transition-all"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028Z"/>
+              </svg>
+            </a>
+          {% endif %}
+          {% if store.supportEmail != blank %}
+            <a
+              href="mailto:{{ store.supportEmail }}"
+              aria-label="Email Support"
+              class="flex size-9 items-center justify-center rounded-btn border border-theme text-t-muted hover:text-t-primary hover:border-[rgba(var(--cl-t-primary),0.25)] hover:-translate-y-0.5 transition-all"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div>
+        <p class="rule-label mb-4">Shop</p>
+        <div class="flex flex-col gap-2.5">
+          <a href="/" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Home</a>
+          <a href="/#products" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Products</a>
+          {% if settings.show_steps %}
+            <a href="/#how-it-works" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">How It Works</a>
+          {% endif %}
+          {% if settings.show_faq %}
+            <a href="/#faq" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">FAQ</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div>
+        <p class="rule-label mb-4">Account</p>
+        <div class="flex flex-col gap-2.5">
+          <a href="/orders" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">My Orders</a>
+          <a href="/subscriptions" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Subscriptions</a>
+          <a href="/login" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Sign In</a>
+          <button type="button" data-cart-open class="fl-dash inline-block w-fit text-left text-sm text-t-muted hover:text-t-primary cursor-pointer">Open Cart</button>
+        </div>
+      </div>
+
+      <div>
+        <p class="rule-label mb-4">Legal &amp; Support</p>
+        <div class="flex flex-col gap-2.5">
+          {% if store.termsOfService != blank %}
+            <a href="/terms" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Terms of Service</a>
+          {% endif %}
+          {% if store.refundPolicy != blank %}
+            <a href="/refund" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Refund Policy</a>
+          {% endif %}
+          {% if store.privacyPolicy != blank %}
+            <a href="/privacy" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Privacy Policy</a>
+          {% endif %}
+          {% if store.supportEmail != blank %}
+            <a href="mailto:{{ store.supportEmail }}" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Email Us</a>
+          {% endif %}
+          {% if settings.discord_url != blank %}
+            <a href="{{ settings.discord_url }}" target="_blank" rel="noopener" class="fl-dash inline-block w-fit text-sm text-t-muted hover:text-t-primary">Discord Support</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-theme mt-10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-3 text-sm text-t-muted">
+        <p>&copy; {{ 'now' | date: '%Y' }} {{ store.name }}. All rights reserved.</p>
+        <span aria-hidden="true" class="opacity-40">&middot;</span>
+        <span class="inline-flex items-center gap-1.5 text-xs">
+          Powered by
+          <a href="https://novinzo.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-t-primary hover:opacity-80 transition-opacity">
+            <img src="{{ 'novinzo.svg' | asset_url }}" alt="Novinzo" width="14" height="14">
+          </a>
+        </span>
+      </div>
+
+      <button
+        type="button"
+        data-scroll-top
+        class="group inline-flex items-center gap-1.5 text-xs font-medium text-t-muted hover:text-t-primary transition-colors cursor-pointer"
+      >
+        Back to top
+        <svg aria-hidden="true" class="size-3.5 transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+          <path d="m18 15-6-6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="footer-wordmark">
+    <span style="--fwm-len: {{ store.name.size | default: 12 }}">{{ store.name }}</span>
+  </div>
+</footer>

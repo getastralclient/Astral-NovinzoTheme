@@ -1,0 +1,55 @@
+{%- assign page_title = store.seoTitle | default: store.name -%}
+{%- assign page_description = store.seoDescription | default: store.name -%}
+{%- if product -%}
+  {%- assign page_title = product.seo.title | default: product.name -%}
+  {%- assign product_text = product.description | markdown | strip_html | squish | truncate: 160 -%}
+  {%- assign page_description = product.seo.description | default: product_text | default: page_description -%}
+{%- endif %}
+<meta name="description" content="{{ page_description }}">
+<title>{{ page_title }}</title>
+
+<meta name="generator" content="Novinzo">
+<meta property="og:site_name" content="{{ store.name }}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_description }}">
+<meta property="og:type" content="{% if product %}product{% else %}website{% endif %}">
+
+{%- if product.images.size > 0 %}
+<meta property="og:image" content="{{ product.images.first.url }}">
+<meta property="og:image:alt" content="{{ product.images.first.altText | default: product.name }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- elsif store.logoImageUrl %}
+  {%- unless store.logoImageUrl contains '.svg' %}
+<meta property="og:image" content="{{ store.logoImageUrl }}">
+<meta property="og:image:alt" content="{{ store.name }}">
+<meta name="twitter:card" content="summary">
+  {%- endunless %}
+{%- endif %}
+{%- if product.variants.size > 0 %}
+
+{%- assign product_description = product.description | markdown | strip_html | strip | default: product.name %}
+{%- if product.seo.description != blank %}
+  {%- assign product_description = product.seo.description %}
+{%- endif %}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.name | json | raw }},
+    "description": {{ product_description | json | raw }},
+    {%- if product.images.size > 0 %}
+    "image": {{ product.images | map: "url" | json | raw }},
+    {%- endif %}
+    "offers": [
+      {%- for variant in product.variants %}
+      {
+        "@type": "Offer",
+        "name": {{ variant.name | json | raw }},
+        "price": {{ variant.unitPrice | money_amount | json | raw }},
+        "priceCurrency": {{ variant.unitPrice.currency | json | raw }}
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  }
+</script>
+{%- endif %}

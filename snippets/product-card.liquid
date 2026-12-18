@@ -1,0 +1,59 @@
+<a
+  href="/products/{{ product.urlSlug }}"
+  class="group flex flex-col h-full rounded-card border border-theme bg-surface card-p hfx-spotlight overflow-hidden hover:-translate-y-0.5 transition-all"
+>
+  <div class="p-3 pb-0">
+    <div class="overflow-hidden rounded-input aspect-video bg-tint-soft [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-105">
+      {% if product.firstImageUrl %}
+        {{ product.firstImageUrl | image_tag: alt: product.name, class: 'size-full object-cover', widths: '320, 480, 600, 900, 1200', sizes: '(min-width: 1200px) 360px, (min-width: 900px) 31vw, (min-width: 580px) 46vw, 100vw', lazy: hidden }}
+      {% else %}
+        {% render 'product-placeholder' %}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="p-4 sm:p-5 flex flex-col flex-1">
+    <div class="flex items-start justify-between gap-3 mb-2">
+      <h3 class="font-semibold text-t-primary leading-tight group-hover:text-accent-text transition-colors">
+        {{ product.name }}
+      </h3>
+      <div class="shrink-0 whitespace-nowrap flex flex-col items-end">
+        <span class="text-[11px] text-t-muted font-medium">Starting at</span>
+        {% if product.lowestVariantPrice %}
+          <span class="text-t-primary font-semibold font-mono">{{ product.lowestVariantPrice | money }}</span>
+        {% else %}
+          <span class="text-t-primary font-semibold">&mdash;</span>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if settings.card_subtext != blank %}
+      <div class="flex items-center gap-1.5 mb-3 flex-wrap">
+        <span
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-badge text-[11px] font-semibold whitespace-nowrap text-accent-text"
+          style="border: 1px solid rgba(var(--cl-accent), 0.25); background-color: rgba(var(--cl-accent), 0.1);"
+        >
+          <svg aria-hidden="true" class="size-2.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>
+          </svg>
+          {{ settings.card_subtext }}
+        </span>
+      </div>
+    {% endif %}
+
+    {% if product.description != blank %}
+      <p class="text-xs text-t-muted leading-relaxed line-clamp-2 mb-4">
+        {{ product.description | markdown | strip_html | truncate: 110 }}
+      </p>
+    {% endif %}
+
+    <span class="btn-primary mt-auto w-full px-5 py-2.5 rounded-btn inline-flex items-center justify-center gap-2 text-sm">
+      Buy now
+      <svg aria-hidden="true" class="size-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+        <path d="M3 6h18"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+    </span>
+  </div>
+</a>

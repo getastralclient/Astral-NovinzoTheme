@@ -1,0 +1,176 @@
+{
+  "name": "Astral Client",
+  "description": "Sleek dark-first storefront theme for a paid Minecraft client on Novinzo.",
+  "author": "Custom",
+  "tags": ["dark", "gaming", "minecraft", "modern"],
+  "version": "1.0.0",
+  "extends": "starter@1.5.7",
+  "settings": [
+    {
+      "id": "color_scheme",
+      "type": "select",
+      "label": "Default colour scheme",
+      "group": "Appearance",
+      "default": "dark",
+      "options": [
+        { "value": "dark", "label": "Dark" },
+        { "value": "light", "label": "Light" },
+        { "value": "system", "label": "System" }
+      ]
+    },
+    {
+      "id": "show_scheme_toggle",
+      "type": "boolean",
+      "label": "Show light/dark toggle in header",
+      "group": "Appearance",
+      "default": true
+    },
+    {
+      "id": "use_theme_logo",
+      "type": "boolean",
+      "label": "Use built-in AC logo",
+      "group": "Appearance",
+      "default": true
+    },
+    {
+      "id": "accent_color",
+      "type": "color",
+      "label": "Accent colour",
+      "group": "Appearance",
+      "default": "#FF4B96"
+    },
+    {
+      "id": "accent_gradient_from",
+      "type": "color",
+      "label": "Button & pill gradient start",
+      "group": "Appearance",
+      "default": "#FF6BA8"
+    },
+    {
+      "id": "accent_gradient_to",
+      "type": "color",
+      "label": "Button & pill gradient end",
+      "group": "Appearance",
+      "default": "#E02E7C"
+    },
+    {
+      "id": "hero_eyebrow",
+      "type": "text",
+      "label": "Hero eyebrow badge",
+      "group": "Home page",
+      "default": "Instant license delivery, every order"
+    },
+    {
+      "id": "hero_heading",
+      "type": "text",
+      "label": "Heading (wrap words in *asterisks* to highlight)",
+      "group": "Home page",
+      "default": "Next-gen Minecraft client, *delivered instantly*"
+    },
+    {
+      "id": "hero_text",
+      "type": "textarea",
+      "label": "Text under the heading",
+      "group": "Home page",
+      "default": "Purchase your license and receive your activation key and loader access seconds after checkout, backed by active developers and real support."
+    },
+    {
+      "id": "show_customer_count",
+      "type": "boolean",
+      "label": "Show the customer count",
+      "group": "Home page",
+      "default": true
+    },
+    {
+      "id": "show_category_filter",
+      "type": "boolean",
+      "label": "Show the category filter",
+      "group": "Home page",
+      "default": true
+    },
+    {
+      "id": "show_product_search",
+      "type": "boolean",
+      "label": "Show product search bar",
+      "group": "Home page",
+      "default": true
+    },
+    {
+      "id": "card_subtext",
+      "type": "text",
+      "label": "Product card badge text",
+      "group": "Home page",
+      "default": "Instant license"
+    },
+    {
+      "id": "show_logo_cloud",
+      "type": "boolean",
+      "label": "Show client highlights marquee",
+      "group": "Sections",
+      "default": true
+    },
+    {
+      "id": "show_trust_bar",
+      "type": "boolean",
+      "label": "Show secure checkout trust bar",
+      "group": "Sections",
+      "default": true
+    },
+    {
+      "id": "show_bento",
+      "type": "boolean",
+      "label": "Show Why Us bento grid",
+      "group": "Sections",
+      "default": true
+    },
+    {
+      "id": "show_features",
+      "type": "boolean",
+      "label": "Show features grid",
+      "group": "Sections",
+      "default": true
+    },
+    {
+      "id": "show_steps",
+      "type": "boolean",
+      "label": "Show How It Works pipeline",
+      "group": "Sections",
+      "default": true
+    },
+    {
+      "id": "show_faq",
+      "type": "boolean",
+      "label": "Show FAQ section",
+      "group": "Sections",
+      "default": true
+    },
+    {
+      "id": "show_support_channels",
+      "type": "boolean",
+      "label": "Show support channels",
+      "group": "Sections",
+      "default": true
+    },
+    {
+      "id": "show_discord_cta",
+      "type": "boolean",
+      "label": "Show Discord CTA banner",
+      "group": "Sections",
+      "default": true
+    },
+    {
+      "id": "discord_url",
+      "type": "text",
+      "label": "Discord invite URL",
+      "group": "Community & Support",
+      "default": "https://discord.gg/astralclient"
+    },
+    {
+      "id": "payment_note",
+      "type": "text",
+      "label": "Accepted payment methods note",
+      "group": "Community & Support",
+      "default": "Litecoin, Bitcoin & Store Balance · Giftcards via Discord DM"
+    }
+  ]
+}

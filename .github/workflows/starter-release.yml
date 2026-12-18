@@ -1,0 +1,32 @@
+name: Starter release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+
+    if: github.repository == 'emergente-labs/novinzo-theme-starter'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          version=$(jq -r .version theme.json)
+          if git rev-parse --quiet --verify "refs/tags/v$version" >/dev/null; then
+            echo "Starter $version is released already."
+          else
+            git tag "v$version" HEAD
+            git push origin "refs/tags/v$version"
+            echo "::notice::Released starter $version."
+          fi
+          latest=$(git tag --list 'v*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+
+          git push origin "$latest^{commit}:refs/heads/release"
