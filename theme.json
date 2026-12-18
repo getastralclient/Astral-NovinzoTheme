@@ -58,7 +58,7 @@
       "type": "text",
       "label": "Hero eyebrow badge",
       "group": "Home page",
-      "default": "Instant license delivery, every order"
+      "default": "Instant .jar delivery, every order"
     },
     {
       "id": "hero_heading",
@@ -72,7 +72,7 @@
       "type": "textarea",
       "label": "Text under the heading",
       "group": "Home page",
-      "default": "Purchase your license and receive your activation key and loader access seconds after checkout, backed by active developers and real support."
+      "default": "Choose Monthly or Lifetime and receive your client .jar download and access seconds after checkout, backed by active developers and real support."
     },
     {
       "id": "show_customer_count",
@@ -100,7 +100,7 @@
       "type": "text",
       "label": "Product card badge text",
       "group": "Home page",
-      "default": "Instant license"
+      "default": "Instant delivery"
     },
     {
       "id": "show_logo_cloud",
